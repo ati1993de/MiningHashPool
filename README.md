@@ -1,6 +1,6 @@
 # MiningHashPool
 
-[Live dashboard](https://mininghashpool.com/) · [Connect an ASIC](https://mininghashpool.com/connect/) · [Status JSON](https://mininghashpool.com/status.json) · [Report a problem](https://github.com/ati1993de/MiningHashPool/issues/new)
+[Live dashboard](https://mininghashpool.com/) · [Bitaxe setup (EN)](https://mininghashpool.com/guides/bitaxe/) · [Bitaxe-Anleitung (DE)](https://mininghashpool.com/de/ratgeber/bitaxe/) · [Status JSON](https://mininghashpool.com/status.json) · [Detailed statistics API](https://mininghashpool.com/stats-v2/status.json) · [Report a problem](https://github.com/ati1993de/MiningHashPool/issues/new)
 
 Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each port serves **one network**. No account is required. The finder receives the block reward directly through the coinbase transaction, less a 0.5% pool fee including transaction fees. Rewards depend on the block remaining on the active chain and the network's maturity rules. Individual shares earn no payout.
 
@@ -25,6 +25,20 @@ GET [status.json](https://mininghashpool.com/status.json). Check `updated` (Unix
 ```sh
 curl -fsS https://mininghashpool.com/status.json | jq '.networks[] | {symbol, workers: .solo.workers, hashrate: .solo.hashrate}'
 ```
+
+## For home miners and pool monitoring
+
+- **Bitaxe / SHA-256 ASICs:** automatic per-connection difficulty (VarDiff), Stratum V1, and version rolling; firmware compatibility can vary. A connected session alone does not prove a miner is submitting valid shares.
+- **Independent verification:** [BTC](https://mininghashpool.com/de/pool/btc/), [BCH](https://mininghashpool.com/de/pool/bch/), [VMESH](https://mininghashpool.com/de/pool/vmesh/) dashboards and [statistics JSON](https://mininghashpool.com/stats-v2/status.json) publish freshness, hashrate windows, shares and block records. A blank block list means no verified block is recorded, not a missing payout.
+- **Solo mining:** a low pool fee does not improve the odds of solving a network block. Most small miners may receive no reward for a long time. Check your own electricity costs and choose an appropriate same-coin fallback.
+
+## Deutsch: Bitaxe und ASIC einrichten
+
+MiningHashPool ist ein öffentliches SHA-256d-SOLO-Mining-Angebot für BTC, BCH und VMESH (VMESH-Beta, siehe oben). Es gibt kein Benutzerkonto; nutze deine eigene Empfangsadresse mit optionalem `.worker`-Namenszusatz. Die Poolgebühr beträgt 0,5 % einer gültigen Blockbelohnung. Es gibt keine Vergütung pro Share und keine garantierten Erträge.
+
+In AxeOS: Host `mininghashpool.com`, Port **4661** (BTC), **4662** (BCH) oder **4663** (VMESH), Stratum V1, TLS aus, Passwort `x`. Trage nur deine öffentliche Adresse des passenden Netzwerks ein. Nach dem Speichern auf akzeptierte Shares achten. Bei BCH die `bitcoincash:`-Vorsilbe beibehalten.
+
+[Ausführliche Bitaxe-Anleitung](https://mininghashpool.com/de/ratgeber/bitaxe/) · [Hashrate-Miete verstehen](https://mininghashpool.com/de/ratgeber/hashrate-mieten/) · [Live-Dashboard](https://mininghashpool.com/)
 
 ## VargaMesh SOLO
 
