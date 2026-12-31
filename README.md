@@ -26,6 +26,13 @@ GET [status.json](https://mininghashpool.com/status.json). Check `updated` (Unix
 curl -fsS https://mininghashpool.com/status.json | jq '.networks[] | {symbol, workers: .solo.workers, hashrate: .solo.hashrate}'
 ```
 
+## Wallet-address dashboard / Adress-Dashboard
+
+- **EN:** [Miner dashboard](https://mininghashpool.com/miner-dashboard/?lang=en) — select BTC, BCH or VMESH and enter your full public receiving address to inspect recorded hashrate history, best share, accepted/rejected shares and confirmed blocks. Historical activity before address-specific recording began on 30 December 2026 may be incomplete. No account is required for mining or address lookup; this is public-address telemetry, not proof of wallet ownership.
+- **DE:** [Miner-Dashboard](https://mininghashpool.com/miner-dashboard/?lang=de) — Coin und vollständige öffentliche Empfangsadresse auswählen. Zeigt aufgezeichnete Hashrate, Best Share, akzeptierte/abgelehnte Shares sowie bestätigte Blöcke. Historie vor dem 30.12.2026 kann unvollständig sein. Keine Anmeldung zum Mining oder zur Adressabfrage erforderlich; die Abfrage beweist keinen Wallet-Besitz.
+
+Optional: [Account (EN)](https://mininghashpool.com/account/?lang=en) / [Konto (DE)](https://mininghashpool.com/account/?lang=de) for address templates and account security. Never enter private keys or recovery phrases.
+
 ## For home miners and pool monitoring
 
 - **Bitaxe / SHA-256 ASICs:** automatic per-connection difficulty (VarDiff), Stratum V1, and version rolling; firmware compatibility can vary. A connected session alone does not prove a miner is submitting valid shares.
@@ -34,7 +41,7 @@ curl -fsS https://mininghashpool.com/status.json | jq '.networks[] | {symbol, wo
 
 ## Deutsch: Bitaxe und ASIC einrichten
 
-MiningHashPool ist ein öffentliches SHA-256d-SOLO-Mining-Angebot für BTC, BCH und VMESH (VMESH-Beta, siehe oben). Es gibt kein Benutzerkonto; nutze deine eigene Empfangsadresse mit optionalem `.worker`-Namenszusatz. Die Poolgebühr beträgt 0,5 % einer gültigen Blockbelohnung. Es gibt keine Vergütung pro Share und keine garantierten Erträge.
+MiningHashPool ist ein öffentliches SHA-256d-SOLO-Mining-Angebot für BTC, BCH und VMESH (VMESH-Beta, siehe oben). Ein Benutzerkonto ist fürs Mining nicht erforderlich; nutze deine eigene Empfangsadresse mit optionalem `.worker`-Namenszusatz. Die Poolgebühr beträgt 0,5 % einer gültigen Blockbelohnung. Es gibt keine Vergütung pro Share und keine garantierten Erträge.
 
 In AxeOS: Host `mininghashpool.com`, Port **4661** (BTC), **4662** (BCH) oder **4663** (VMESH), Stratum V1, TLS aus, Passwort `x`. Trage nur deine öffentliche Adresse des passenden Netzwerks ein. Nach dem Speichern auf akzeptierte Shares achten. Bei BCH die `bitcoincash:`-Vorsilbe beibehalten.
 
