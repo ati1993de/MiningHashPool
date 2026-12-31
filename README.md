@@ -24,15 +24,15 @@ Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each port serves *
 
 The existing V1 ports remain fully available. For native SV2 firmware, use the separate authenticated Noise NX listeners below. Select your own receiving address and worker as before; use the **coin-specific authority key** and require certificate verification.
 
-| Network | Stratum V1 | Stratum V2 port |
-| --- | --- | --- |
-| BTC | 4661 | 5661 |
-| BCH | 4662 | 5662 |
-| VMESH | 4663 | 5663 |
+| Network | Stratum V1 | Stratum V2 | Public authority key (SV2) |
+| --- | ---: | ---: | --- |
+| BTC | 4661 | 5661 | `9axgQicKiy9r5k1siKd3bB8MwJZVMco3QP3u6WL9y8zaQ3hLuRD` |
+| BCH | 4662 | 5662 | `9asXT2MQcnf1Dr84rqDLRj4g7tw8F2ekpxvw1C47gfxw1YVZXrE` |
+| VMESH | 4663 | 5663 | `9bsDWEUxHdD4S7vNA6QZLcMiRsaGCQG93BpDBuFpwcqHqEVbs3h` |
 
-[Copy V2 URLs and authority keys (EN)](https://mininghashpool.com/connect/#sv2) · [V2-Daten und Authority-Keys (DE)](https://mininghashpool.com/de/verbinden/#sv2) · [Machine-readable endpoints](https://mininghashpool.com/stratum-v2.json)
+[Complete bilingual V1/V2 setup guide](docs/stratum-v2.md) · [Copy V2 URLs and authority keys (EN)](https://mininghashpool.com/connect/#sv2) · [V2-Daten und Authority-Keys (DE)](https://mininghashpool.com/de/verbinden/#sv2) · [Machine-readable endpoints](https://mininghashpool.com/stratum-v2.json)
 
-Supported: Mining Protocol, Standard and Extended Channels, BIP323 version rolling, per-channel VarDiff, 4-byte Extranonce2. Beta capacity: 16 V2 channels per coin alongside 256 V1 connections. No Job Declaration or custom templates. Both channel types were verified live for all three coins; a real Bitaxe with AxeOS 2.15.4 submitted accepted BCH shares over SV2. BTC/VMESH real-miner share testing remains pending. VMESH work uses an AuxPoW parent; its parent coinbase cannot be used to verify the VMESH payout, which is in the validated child coinbase.
+Supported: Mining Protocol, Standard and Extended Channels, BIP323 version rolling, per-channel VarDiff, 4-byte Extranonce2. Beta capacity: 16 V2 channels per coin alongside 256 V1 connections. No Job Declaration or custom templates. Both channel types were verified live for all three coins; real Bitaxe 203 and Bitaxe 602 devices with AxeOS 2.15.4 submitted accepted BCH and VMESH shares over SV2. BTC V2 live jobs have been verified; the physical BTC hardware-share test remains pending. VMESH work uses an AuxPoW parent; its parent coinbase cannot be used to verify the VMESH payout, which is in the validated child coinbase.
 
 **Deutsch:** V2 auswählen, Host `mininghashpool.com`, passenden V2-Port und öffentlichen Authority-Key verwenden, Zertifikatsprüfung aktivieren. V1 bleibt für ältere Firmware und MRR verfügbar. Mehr dazu in der [Bitaxe-V2-Anleitung](https://mininghashpool.com/de/ratgeber/bitaxe/#sv2-setup).
 
