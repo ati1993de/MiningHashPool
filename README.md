@@ -1,5 +1,7 @@
 # MiningHashPool
 
+> **New / Neu: MiningHashPool Desktop 1.0.0 for Windows x64** — [Download official release](https://github.com/ati1993de/MiningHashPool/releases/tag/desktop-v1.0.0) · [DE/EN app documentation](desktop/README.md). Live pool and address statistics, charts, tray and block notifications. / Live-Pool- und Adressstatistiken, Diagramme, Tray und Blockfund-Alarm.
+
 [Live dashboard](https://mininghashpool.com/) · [Bitaxe setup (EN)](https://mininghashpool.com/guides/bitaxe/) · [Bitaxe-Anleitung (DE)](https://mininghashpool.com/de/ratgeber/bitaxe/) · [Status JSON](https://mininghashpool.com/status.json) · [Detailed statistics API](https://mininghashpool.com/stats-v2/status.json) · [Report a problem](https://github.com/ati1993de/MiningHashPool/issues/new)
 
 Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each port serves **one network**. No account is required. The finder receives the block reward directly through the coinbase transaction, less a 0.5% pool fee including transaction fees. Rewards depend on the block remaining on the active chain and the network's maturity rules. Individual shares earn no payout.
