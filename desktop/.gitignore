@@ -1,0 +1,7 @@
+bin/
+obj/
+out/
+data/
+ui-test/
+ui-test-profile/
+selftest-result.txt

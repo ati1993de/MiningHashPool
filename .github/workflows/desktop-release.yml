@@ -1,0 +1,53 @@
+name: MiningHashPool Desktop 1.0.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - desktop/RELEASE-1.0.0
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: desktop-release-1-0-0
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build and verify Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet publish desktop/MiningHashPool.Desktop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o build
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+          $exe = (Resolve-Path build/MiningHashPool.exe).Path
+          $t = Start-Process -FilePath $exe -ArgumentList '--selftest' -PassThru -Wait -WindowStyle Hidden
+          if ($t.ExitCode -ne 0 -or !(Test-Path build/selftest-result.txt)) { throw 'Selftest failed' }
+          Get-Content build/selftest-result.txt
+          if ((Get-Content build/selftest-result.txt -Raw) -notmatch '^PASS:') { throw 'Selftest failed' }
+      - name: Assemble portable and standalone assets
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path release,portable-package | Out-Null
+          Copy-Item build/MiningHashPool.exe portable-package/MiningHashPool.exe
+          Copy-Item desktop/README.md,desktop/LICENSE,desktop/portable.flag portable-package/
+          Compress-Archive -Path portable-package/* -DestinationPath release/MiningHashPool-Desktop-1.0.0-Windows-x64-Portable.zip -CompressionLevel Optimal
+          Copy-Item build/MiningHashPool.exe release/MiningHashPool-Desktop-1.0.0-Windows-x64.exe
+          Get-ChildItem release -File | Sort-Object Name | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)" } | Set-Content release/SHA256SUMS -Encoding ascii
+      - name: Publish verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh release view desktop-v1.0.0 --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) { throw 'Release already exists; refusing to overwrite' }
+          gh release create desktop-v1.0.0 --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'MiningHashPool Desktop v1.0.0' --notes-file desktop/RELEASE-NOTES.md --latest --draft release/MiningHashPool-Desktop-1.0.0-Windows-x64-Portable.zip release/MiningHashPool-Desktop-1.0.0-Windows-x64.exe release/SHA256SUMS
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }
+          gh release edit desktop-v1.0.0 --repo $env:GITHUB_REPOSITORY --draft=false --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed' }
