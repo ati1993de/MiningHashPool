@@ -20,6 +20,22 @@ Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each port serves *
 
 **VMESH beta** — End-to-end block acceptance on the standalone VMESH port is still unverified. For BTC and VMESH on a single connection, see [VargaMesh SOLO](#vargamesh-solo).
 
+## Stratum V2 (beta) / Verschlüsseltes Mining
+
+The existing V1 ports remain fully available. For native SV2 firmware, use the separate authenticated Noise NX listeners below. Select your own receiving address and worker as before; use the **coin-specific authority key** and require certificate verification.
+
+| Network | Stratum V1 | Stratum V2 port |
+| --- | --- | --- |
+| BTC | 4661 | 5661 |
+| BCH | 4662 | 5662 |
+| VMESH | 4663 | 5663 |
+
+[Copy V2 URLs and authority keys (EN)](https://mininghashpool.com/connect/#sv2) · [V2-Daten und Authority-Keys (DE)](https://mininghashpool.com/de/verbinden/#sv2) · [Machine-readable endpoints](https://mininghashpool.com/stratum-v2.json)
+
+Supported: Mining Protocol, Standard and Extended Channels, BIP323 version rolling, per-channel VarDiff, 4-byte Extranonce2. Beta capacity: 16 V2 channels per coin alongside 256 V1 connections. No Job Declaration or custom templates. Both channel types were verified live for all three coins; a real Bitaxe with AxeOS 2.15.4 submitted accepted BCH shares over SV2. BTC/VMESH real-miner share testing remains pending. VMESH work uses an AuxPoW parent; its parent coinbase cannot be used to verify the VMESH payout, which is in the validated child coinbase.
+
+**Deutsch:** V2 auswählen, Host `mininghashpool.com`, passenden V2-Port und öffentlichen Authority-Key verwenden, Zertifikatsprüfung aktivieren. V1 bleibt für ältere Firmware und MRR verfügbar. Mehr dazu in der [Bitaxe-V2-Anleitung](https://mininghashpool.com/de/ratgeber/bitaxe/#sv2-setup).
+
 ## Public status API
 
 GET [status.json](https://mininghashpool.com/status.json). Check `updated` (Unix seconds) before displaying data. Choose an entry in `networks` by `symbol`. Each entry includes `stratum.url`, `stratum.listening`, `solo.workers`, `solo.accepted`, `solo.rejected` and `solo.hashrate`. The five-minute estimate can fall to zero between valid shares.
@@ -37,7 +53,7 @@ Optional: [Account (EN)](https://mininghashpool.com/account/?lang=en) / [Konto (
 
 ## For home miners and pool monitoring
 
-- **Bitaxe / SHA-256 ASICs:** automatic per-connection difficulty (VarDiff), Stratum V1, and version rolling; firmware compatibility can vary. A connected session alone does not prove a miner is submitting valid shares.
+- **Bitaxe / SHA-256 ASICs:** automatic per-connection/channel difficulty (VarDiff), Stratum V1 and encrypted SV2 beta, and version rolling; firmware compatibility can vary. A connected session alone does not prove a miner is submitting valid shares.
 - **Independent verification:** [BTC](https://mininghashpool.com/de/pool/btc/), [BCH](https://mininghashpool.com/de/pool/bch/), [VMESH](https://mininghashpool.com/de/pool/vmesh/) dashboards and [statistics JSON](https://mininghashpool.com/stats-v2/status.json) publish freshness, hashrate windows, shares and block records. A blank block list means no verified block is recorded, not a missing payout.
 - **Solo mining:** a low pool fee does not improve the odds of solving a network block. Most small miners may receive no reward for a long time. Check your own electricity costs and choose an appropriate same-coin fallback.
 
