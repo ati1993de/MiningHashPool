@@ -4,6 +4,8 @@
 
 VMESH Together is an independent non-custodial VargaMesh mainnet mining service using rolling difficulty-weighted PPLNS with direct VMESH child-coinbase outputs. No deposit, pool wallet, withdrawable balance or separate payout transactions. Existing VargaMesh SOLO and merged pools remain unchanged.
 
+[Public direct mining terms (DE/EN)](DIRECT-VMESH-PUBLIC-TERMS-DE-EN.txt)
+
 ## Connection / Verbindung
 
 | Setting / Einstellung | Value / Wert |
