@@ -20,6 +20,10 @@ BTC Together V1 and encrypted SV2 standard/extended channel jobs were verified f
 
 VMESH Together uses a synthetic SHA-256d parent for native VMESH-only AuxPoW; no BTC/BCH reward or parent submission. External V1 and encrypted SV2 standard/extended channel jobs are verified. The stock native mainnet proposal passed without PoW submission; actual native AuxPoW blocks passed on an isolated exact-source test-only low-PoW build, not a stock mainnet block. See the VMESH guide for precise test limits and payout proof.
 
+### Interactive Together dashboards
+
+Each coin has its own responsive DE/EN mining cockpit, original animated ASIC visualizations, ten measured wallet-group hashrate sizes, and the actual change in accepted shares over successive samples. An independent six-step interactive educational flow is explicitly a demonstration, not a live block or share. VMESH illustrates the synthetic parent and native child separately. Currently individual connections use neutral icons until independently measured rates become available; wallet totals are never divided into fictional worker rates. Optional personal statistics are separately opt-in per network.
+
 ### BCH Together
 
 Together is publicly available on BCH mainnet with non-custodial, rolling difficulty-weighted PPLNS and direct coinbase outputs (0.5% fee). No pooled wallet, deposits or separate withdrawal transactions. Immutable before-job snapshots, 72h / 2× difficulty window, 546-sat minimum output, cap 1,023 miner outputs + fee, direct SOLO bootstrap when no recipient qualifies. No guaranteed earnings. Existing SOLO services are unchanged.
