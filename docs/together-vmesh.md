@@ -1,0 +1,42 @@
+# VMESH Together — VargaMesh community mining / VargaMesh-Gemeinschaftspool
+
+[Dashboard (EN)](https://mininghashpool.com/together/vmesh/) · [Dashboard (DE)](https://mininghashpool.com/de/together/vmesh/) · [VargaMesh explorer](https://mempool.vargamesh.com/)
+
+VMESH Together is an independent non-custodial VargaMesh mainnet mining service using rolling difficulty-weighted PPLNS with direct VMESH child-coinbase outputs. No deposit, pool wallet, withdrawable balance or separate payout transactions. Existing VargaMesh SOLO and merged pools remain unchanged.
+
+## Connection / Verbindung
+
+| Setting / Einstellung | Value / Wert |
+| --- | --- |
+| Stratum V1 | `stratum+tcp://mininghashpool.com:4773` |
+| Encrypted Stratum V2 | `stratum2+tcp://mininghashpool.com:5773/9cHXimmZ8r1mqx4x4fJiGKFm8zvbK3gNpBh4ZDwNSQBznohrB2w` |
+| SV2 authority key | `9cHXimmZ8r1mqx4x4fJiGKFm8zvbK3gNpBh4ZDwNSQBznohrB2w` |
+| Username / Benutzer | Your own VMESH mainnet address, optionally `.workername` |
+| V1 password | `x` |
+
+Require SV2 certificate verification, standard and extended Mining Protocol channels, no Job Declaration. Use a valid VMESH mainnet receiving address and a same-coin fallback. Never enter private keys or seed phrases.
+
+## Native AuxPoW
+
+VargaMesh Core v0.3.3 uses mandatory AuxPoW from height 1, chain ID 22093, SHA-256d parent proof and native ASERT per-block difficulty with 120-second target. This service produces a VMESH-only synthetic parent header and coinbase proof committed to the VMESH child. It does **not** mine or submit a BTC/BCH parent block and does not pay BTC/BCH rewards. Parent PoW is compared to the native VMESH child target. The child coinbase carries VMESH payouts; the accounting never attributes the parent coinbase output as VMESH income. Explicit child/parent proof IDs and canonical verification are distinct. A pruned unknown canonical parent is marked unavailable, not guessed.
+
+## Allocation
+
+- Each issued job commits to an immutable valid unique assigned-work snapshot, refreshed within 15 seconds. The window is at most 72 hours and twice the native network difficulty, with partial oldest assigned work counted exactly. Later shares only affect later jobs. Going offline does not remove retained work.
+- The operator receives 0.5%, rounded down in integer VMESH base units, as a separate output even if the same script also mines.
+- At most 1,023 eligible miner outputs, minimum 546 base units per miner output. Select by descending work with deterministic ties; allocate by largest remainder. Excluded work can become eligible while it remains in the window. No accrued wallet balance or forfeiture to the operator.
+- If no recipient qualifies, an authenticated miner receives direct bootstrap-SOLO reward less the fee.
+- Native template transactions, subsidy, fees, witness commitment, weight and sigops are independently checked. The public status distinguishes excluded transaction fees from the distributed block reward, if applicable.
+- A native block must remain canonical; coinbase outputs mature at 100 confirmations. A candidate is not a guaranteed payment. Best Share percentage is relative to network difficulty, not the probability of a future block.
+
+## Verification
+
+Stock installed VargaMesh Core v0.3.3 accepted a read-only mainnet proposal of a VMESH child with direct multi-output coinbase and synthetic parent proof; no mainnet block submission. Native consensus-path tests used an isolated exact-source build with test-only low proof-of-work difficulty: actual V1 and encrypted V2 standard/extended channel AuxPoW child blocks, witness transactions, exact payouts, maturity, restart, reorg, and malformed parent/child proof rejection. The low-PoW build is not production software, and this is not evidence that a stock binary has mined an actual mainnet or stock testnet block. Capacity fixture: 256 isolated authenticated V1 sessions, 3,840 synthetic durable ACKs over 30 seconds; exact 256-output snapshot, backup and restore, duplicate rejection. No synthetic shares or test block counts appear on mainnet. Internal tests and review are not an external audit or legal approval. Mining pauses on node or storage uncertainty. No guaranteed block, profitability, uptime or earnings.
+
+## Deutsch
+
+VMESH Together verteilt eine gültige VMESH-Blockbelohnung unmittelbar durch die Child-Coinbase-Transaktion. Die 0,5%-Gebühr ist ein separater Output. Es gibt keine Pool-Wallet, Einzahlungen, Guthaben oder gesonderten Auszahlungstransaktionen. Das PPLNS-Fenster umfasst maximal 72 Stunden und zweimal Netzwerk-Difficulty. Maßgeblich ist gültige gewichtete Arbeit, nicht die Anzahl der Geräte oder Wallets. Maximal 1.023 Miner-Outputs ab 546 atomaren Einheiten. Ohne qualifizierte Empfänger gilt Bootstrap-SOLO abzüglich Gebühr. Reife: 100 Bestätigungen, Reorganisation möglich. Die Best-Share-Prozentanzeige ist kein Fortschritt und keine Gewinnwahrscheinlichkeit.
+
+Dieser Dienst nutzt das native VMESH-AuxPoW-Verfahren mit einem synthetischen SHA-256d-Parent. Es werden keine BTC- oder BCH-Parent-Blöcke eingereicht und keine BTC/BCH-Belohnungen ausgezahlt. Die Auszahlung ist ausschließlich im VMESH-Child enthalten. Der unveränderte installierte Core hat die lesende Mainnet-Blockvorlage akzeptiert; die nativen Blockfundtests erfolgten isoliert mit einem Test-Build mit niedriger PoW-Difficulty. Kein tatsächlicher Mainnet-Blockfund behauptet.
+
+Dashboard und öffentliche Blocknachweise zeigen nur belegte Daten; tägliche pseudonyme Wallet-Kennungen. Persönliche Statistiken sind ausschließlich nach eigener freiwilliger Freigabe und separatem Eigentumsnachweis verfügbar, sobald die optionale VMESH-Funktion freigeschaltet ist. Keine Übernahme einer BTC- oder BCH-Freigabe. Interne Tests ersetzen kein externes Sicherheitsaudit oder eine Rechtsprüfung. Keine Ertragsgarantie.
