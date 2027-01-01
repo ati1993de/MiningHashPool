@@ -1,49 +1,55 @@
 # MiningHashPool Together — direct BCH community mining
 
-**Status: direct-coinbase release in development and isolated native validation; not open for mainnet mining.** / **Status: Direktauszahlungs-Release in Entwicklung und isolierter nativer Validierung; noch kein Mainnet-Mining.**
+**Public mainnet release — 1 January 2027 / Öffentlicher Mainnet-Release – 1. Januar 2027.**
 
-[Official project page](https://mininghashpool.com/together/) · [Deutsch](https://mininghashpool.com/de/together/) · [Existing SOLO pools](https://mininghashpool.com/)
+[Live dashboard (EN)](https://mininghashpool.com/together/) · [Live-Dashboard (DE)](https://mininghashpool.com/de/together/) · [Existing SOLO pools](https://mininghashpool.com/)
 
-## English — Direct Coinbase PPLNS
+Together is a separate SHA-256d Bitcoin Cash community pool. Block rewards go directly to selected miners in the winning block's **coinbase transaction**. No operator wallet holds miner rewards; no deposits, account balance, withdrawal requests, or separate payout transactions.
 
-Together is a separate SHA-256d Bitcoin Cash community pool. The planned architecture pays block rewards directly as outputs of the winning block's **coinbase transaction**. There is no operator wallet holding miners' rewards, no deposit, no withdrawal request, and no separate payout transaction. Existing BTC, BCH and VMESH SOLO services are unchanged.
+## Connect / Verbinden
 
-### Proposed reward rules being validated
+| Protocol | Endpoint |
+| --- | --- |
+| Stratum V1 TCP | `stratum+tcp://mininghashpool.com:4772` |
+| Stratum V2 encrypted Noise | `stratum2+tcp://mininghashpool.com:5772/9amiFipC5s3Ks7SCesj2iGxKsXSmhtzMiPEV43c7oQf7hZhkH6Y` |
+| V2 public authority key | `9amiFipC5s3Ks7SCesj2iGxKsXSmhtzMiPEV43c7oQf7hZhkH6Y` |
 
-- Weight comes from the assigned difficulty of unique valid accepted shares, not nominal hashrate, worker count, reported Best Share, stale or duplicate submissions. Equivalent receiving addresses are grouped by their actual payout script.
-- The rolling PPLNS window includes up to twice the current network difficulty in accepted work, limited to the preceding 72 hours. The oldest included share can be partially weighted when needed to hit the exact work limit.
-- Each mining job commits to a specific immutable payout snapshot **before it is issued**. Shares received afterwards can affect later jobs, not retrospectively change the winning coinbase. Disconnecting does not immediately erase work; it ages out according to the window.
-- The operator fee is 0.5% of the actual native block reward (subsidy plus transaction fees), rounded down to whole satoshis. The remaining reward is apportioned deterministically in whole satoshis using largest-remainder rounding among eligible outputs.
-- The proposed minimum miner output is 546 satoshis. The proposed cap is 1,023 miner outputs plus one operator fee output. If necessary, the highest eligible weighted work is selected, using a deterministic tie-break. Excluded work is not transferred to the operator; it remains eligible for later snapshots while inside the window. It can expire without payment. There is no accrued withdrawable balance.
-- If the rolling window has no eligible recipients, explicitly identified bootstrap jobs use direct SOLO payment to the submitting miner's receiving address minus the same fee. No invented work or guaranteed reward.
-- A candidate is not a confirmed block. A coinbase payment is spendable only following BCH's consensus maturity (100 blocks; wallet/node confirmation display can differ by one depending on counting). An orphaned block generates no surviving payout.
+Use your **own BCH P2PKH or P2SH20 receiving address**, optionally with `.workername`. Password: `x` (V1). In AxeOS with separate fields, enter host `mininghashpool.com`, the respective port, your BCH address and (V2 only) the public authority key. V2 supports encrypted standard and extended mining channels. Check firmware support; some ASICs limit coinbase transaction size. Do not use a seed phrase or private key. The existing BTC/BCH/VMESH SOLO ports **4661–4663 and 5661–5663** are unchanged.
 
-Deterministic policy details and test vectors will be finalized against the actual validated implementation before launch. The operator does not guarantee a block, profit, payout or timeline.
+## English: direct Coinbase PPLNS rules
 
-### Connection, live metrics and verification
+- Only unique valid accepted shares count, weighted by **assigned difficulty**. Equivalent addresses are aggregated by their actual payout script. Reported hashrate, mere connection, rejected/duplicate shares and Best Share do not create an entitlement.
+- Rolling window: accepted work in the preceding 72 hours, capped at 2× the current native network difficulty. The oldest included share can be partially counted. Each job commits to its payout snapshot before issuance; later work, including the winning share, can affect only subsequent jobs.
+- Fee: 0.5% of actual block reward (subsidy and included transaction fees), rounded down in sats, as a separate coinbase output. The operator may also contribute mining work separately.
+- Minimum miner output: 546 sats; maximum 1,023 miner outputs plus one fee output. Eligibility uses the work denominator of the whole window. Eligible recipients are ranked by descending work, then deterministic tip/script hash tie-break. The selected recipients divide the net reward proportionally with deterministic largest-remainder rounding. Work below the threshold or beyond the cap may qualify in a later snapshot while within the window, or expire without payment. It is not a custodial cash balance, and the operator receives no extra fee from excluded work.
+- When no recipient qualifies, explicitly identified direct SOLO bootstrap jobs pay the authenticated miner the net reward plus the same separate operator fee. No hidden redirection.
+- A candidate is not a confirmed or spendable block. Canonical coinbase outputs mature after 100 confirmations, subject to BCH consensus and possible reorganizations. There is no separate pool payout. No profit, block, payment or timeline is guaranteed.
 
-Separate Stratum V1 and encrypted Stratum V2 endpoints are planned. Published connection details will include the real ports, authority key and supported hardware after verification. Do **not** configure miners for Together until the official project page confirms public availability. Use a public BCH address you control, optionally with a worker suffix. Never share a private key or seed phrase.
+See [exact integer algorithm](DIRECT-ALGORITHM.md), [synthetic test vectors](DIRECT-ALGORITHM-VECTORS.json), and [full public DE/EN operating rules](DIRECT-PUBLIC-TERMS-DE-EN.txt).
 
-The public dashboard will report genuine accepted work, hashrate, active workers, Best Share and its ratio to network difficulty (not progress or probability), block status and verifiable canonical coinbase TxIDs, miner-output totals, operator fee, confirmations and maturity status. Individual address statistics remain separate from public worker labels. Missing data will not be represented as zero.
+### Availability and public verification
 
-## Deutsch — PPLNS mit direkter Coinbase-Auszahlung
+The public dashboard shows genuine accepted work, hashrate, active workers, Best Share and its ratio to current network difficulty (not progress or probability), block status and canonical coinbase TxIDs, miner-output totals, fee, confirmation count and maturity. No extra public address/worker/IP attribution; the blockchain itself is public. Individual address lookup is disabled. Missing proof or stale data is reported as unavailable. Public statistics use `GET /together-api/v1/status` and paginated `GET /together-api/v1/blocks?page=1` (pages 1–5); no custody payout endpoint.
 
-Together bündelt echte SHA-256d-Mining-Arbeit für BCH. Die Blockbelohnung wird direkt in der Coinbase-Transaktion des gefundenen Blocks an teilnehmende Miner verteilt. **Keine Sammelwallet für Miner-Guthaben, keine Einzahlung, kein Auszahlungsantrag, keine separate Auszahlungstransaktion.** Die bestehenden SOLO-Pools bleiben unabhängig.
+Capacity: 256 V1 connections (64 per IPv4); 16 V2 connections/channels (16 per IPv4, max 8 channels per connection); 128 proof checks/s sustained with burst 256. New jobs pause if chain sync, storage, security or proof verification is uncertain.
 
-### Vorgesehene Regeln in technischer Validierung
+### Validation
 
-- Nur eindeutige, gültige, akzeptierte Shares zählen, gewichtet nach zugeteilter Difficulty. Gleichwertige Adressen werden anhand ihres Auszahlungsskripts zusammengefasst.
-- Rollierendes PPLNS-Fenster: maximal das Zweifache der aktuellen Netzwerk-Difficulty an gültiger Arbeitsleistung, höchstens 72 Stunden zurück. Der älteste enthaltene Share kann anteilig berücksichtigt werden.
-- Jede Job-Coinbase enthält vor Ausgabe verbindlich den jeweiligen Verteilungsschlüssel. Spätere Shares können nur kommende Jobs beeinflussen. Bei Verbindungsabbruch bleibt Arbeit im Fenster, bis sie alters- oder arbeitsbedingt herausfällt.
-- Gebühr: 0,5 % der tatsächlichen Blockbelohnung einschließlich Transaktionsgebühren, auf ganze Satoshis abgerundet. Der Rest wird deterministisch nach gewichteter Arbeit mit größtem Rest auf ganze Satoshis verteilt.
-- Vorgesehen sind mindestens 546 Satoshis je Miner-Ausgang und höchstens 1.023 Miner-Ausgänge plus ein Gebührenausgang. Bei Überbelegung wird nach höchster berechtigter Arbeitsleistung mit deterministischer Gleichstandsregel ausgewählt. Nicht berücksichtigte Arbeit wird nicht vom Betreiber vereinnahmt; sie kann in späteren Snapshots berücksichtigt werden, solange sie im PPLNS-Fenster liegt. Sie kann ohne Auszahlung herausfallen. Es entsteht kein auszahlbares Sammelguthaben.
-- Ohne berechtigte Empfänger im Fenster werden die ausdrücklich gekennzeichneten Start-Jobs als direkte SOLO-Jobs mit gleicher Gebühr an die Adresse des jeweiligen Finders ausgegeben.
-- Ein Blockkandidat ist kein bestätigter Block. Coinbase-Ausgänge werden erst nach der BCH-Konsensreife von 100 Blöcken ausgabefähig. Verwaiste Blöcke führen zu keiner dauerhaften Auszahlung.
+Native isolated BCHN regtest: V1 and encrypted V2 standard/extended channel jobs produced real multi-recipient coinbase blocks, exact outputs and fee, mature UTXOs and reorg checks. 2.2 million synthetic accepted-work records tested for deterministic window/restart behavior; 256 isolated V1 clients and 3,840 durable test shares processed in 30 seconds. On mainnet, external V1 subscribe/authorize/job, external V2 TCP, and native encrypted V2 standard/extended jobs on the public IP were verified without submitting test shares. These are technical internal and independently repeated internal tests, **not an external security audit, legal authorization, proof of a real mainnet block, or guarantee of compatibility with every miner**. Qualified legal review is recommended.
 
-Exakte Regeln, Testvektoren, geprüfte Stratum-Endpunkte und Schlüssel werden mit dem verifizierten Release veröffentlicht. Keine Ertrags-, Blockfund- oder Auszahlungsgarantie.
+## Deutsch: direkte Coinbase-PPLNS-Auszahlung
 
-### Transparenz
+Together bündelt echte SHA-256d-Arbeit für BCH. Die ausgewählten Miner erhalten ihre Blockausgänge direkt aus der Coinbase-Transaktion; **keine Sammelwallet, Einzahlung, kein Guthabenkonto und keine separate Auszahlungstransaktion.**
 
-Das Dashboard zeigt reale gemeinsame Hashrate, aktive Worker, gewichtete Arbeit, Team-Best-Share und dessen Verhältnis zur Netzwerk-Difficulty (kein Fortschrittsbalken für einen garantierten Block), Blockstatus und öffentliche Coinbase-Transaktionsnachweise mit Empfängersumme, Gebühr, Bestätigungen und Reife. Fehlende Daten werden nicht als null ausgegeben. Persönliche Adressdaten bleiben getrennt von öffentlichen Workernamen.
+- Nur eindeutige gültige akzeptierte Shares zählen, gewichtet nach zugeteilter Difficulty; gleichwertige Adressen werden per Auszahlungsskript zusammengefasst.
+- Rollierendes Fenster: maximal 72 Stunden und höchstens das Zweifache der aktuellen nativen Netzwerk-Difficulty an Arbeit. Der älteste Share kann anteilig zählen. Jeder Job bindet vor Ausgabe den Verteilungssnapshot; spätere Shares beeinflussen nur spätere Jobs.
+- 0,5 % Gebühr der tatsächlichen Blockbelohnung inklusive enthaltener Transaktionsgebühren, auf Satoshis abgerundet und als separater Coinbase-Ausgang. Auch der Betreiber kann separat mitminern.
+- Mindestens 546 Satoshis je ausgewähltem Miner-Ausgang, maximal 1.023 Miner-Ausgänge plus Gebührenausgang. Berechtigung nach Arbeit im gesamten Fenster, Rangfolge nach absteigender Arbeit mit deterministischer Hash-Gleichstandsregel. Die ausgewählten Miner erhalten den verbleibenden Betrag nach gewichteter Arbeit mit exakter Satoshi-Rundung. Nicht ausgewählte Arbeit kann später im Fenster berücksichtigt werden oder ohne Auszahlung herausfallen. Sie ist kein auszahlbares Sammelguthaben, der Betreiber erhält daraus keine zusätzliche Gebühr.
+- Ohne berechtigte Empfänger gibt es klar erkennbaren direkten SOLO-Bootstrap mit derselben Gebühr.
+- Ein Kandidat ist kein bestätigter Block. Coinbase-Ausgänge werden nach 100 Bestätigungen unter Beachtung der BCH-Konsensregeln ausgabefähig. Reorgs können einen Block verwaisen lassen. Keine Garantie für Blockfund, Gewinn oder Auszahlung.
 
-[Projektseite](https://mininghashpool.com/de/together/) · [SOLO-Dashboard](https://mininghashpool.com/) · [BCH-Protokoll: Block/coinbase](https://upgradespecs.bitcoincashnode.org/block/) · [Issues](https://github.com/ati1993de/MiningHashPool/issues)
+[Vollständige Betriebsregeln DE/EN](DIRECT-PUBLIC-TERMS-DE-EN.txt) · [Exakter Algorithmus](DIRECT-ALGORITHM.md) · [Synthetische Rundungs-Testvektoren](DIRECT-ALGORITHM-VECTORS.json)
+
+Das Dashboard enthält echte Live-Statistiken, Best-Share-/Difficulty-Verhältnis, Blockstatus und transparente öffentliche Coinbase-Nachweise mit Höhe, Transaktions-ID, Gesamtbeträgen, Gebühren und Reife. Persönliche Adressabfrage bleibt deaktiviert. Sicherheits-, Speicher- und Sync-Probleme führen zum kontrollierten Anhalten neuer Jobs. Regtests und interne unabhängige Wiederholung bestanden; keine externe Sicherheitsprüfung oder rechtliche Zulassung behauptet.
+
+[Projektseite](https://mininghashpool.com/de/together/) · [SOLO-Dashboard](https://mininghashpool.com/) · [BCH-Protokoll](https://upgradespecs.bitcoincashnode.org/block/) · [Issues](https://github.com/ati1993de/MiningHashPool/issues)
