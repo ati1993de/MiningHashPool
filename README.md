@@ -6,9 +6,14 @@
 
 Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each SOLO port serves **one network**. No account is required. On the existing SOLO ports, the finder receives the block reward directly through the coinbase transaction, less a 0.5% pool fee including transaction fees. Rewards depend on the block remaining on the active chain and the network's maturity rules. Individual shares earn no payout.
 
-## MiningHashPool Together — BCH community pool (in development)
+## MiningHashPool Together — public BCH community pool
 
-Together is being redesigned as a non-custodial BCH community pool using rolling difficulty-weighted PPLNS and direct coinbase outputs, with a 0.5% fee. No miner reward wallet, deposits, or separate withdrawal transactions. Payout snapshots are fixed before jobs are issued; full rules are documented below. Existing SOLO services are unchanged. **The direct-payout release is undergoing isolated validation and is not yet open for mainnet mining; do not connect to unpublished ports.**
+Together is publicly available on BCH mainnet with non-custodial, rolling difficulty-weighted PPLNS and direct coinbase outputs (0.5% fee). No pooled wallet, deposits or separate withdrawal transactions. Immutable before-job snapshots, 72h / 2× difficulty window, 546-sat minimum output, cap 1,023 miner outputs + fee, direct SOLO bootstrap when no recipient qualifies. No guaranteed earnings. Existing SOLO services are unchanged.
+
+- V1: `stratum+tcp://mininghashpool.com:4772`
+- Encrypted V2: `stratum2+tcp://mininghashpool.com:5772/9amiFipC5s3Ks7SCesj2iGxKsXSmhtzMiPEV43c7oQf7hZhkH6Y`
+- User: your own BCH address (optional `.workername`), password `x` for V1.
+- [Exact allocation algorithm](docs/DIRECT-ALGORITHM.md) · [Public terms (DE/EN)](docs/DIRECT-PUBLIC-TERMS-DE-EN.txt) · [Test vectors](docs/DIRECT-ALGORITHM-VECTORS.json).
 
 [Full Together documentation (EN/DE)](docs/together.md) · [Together project page](https://mininghashpool.com/together/)
 
