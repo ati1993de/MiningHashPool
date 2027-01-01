@@ -8,7 +8,7 @@ Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each SOLO port ser
 
 ## MiningHashPool Together — BCH community pool (in development)
 
-Together combines miners' work and plans to distribute a verified Bitcoin Cash block reward in proportion to actual difficulty-weighted, accepted round work, including the contributions of miners who disconnect. The existing SOLO services are unchanged. **Together is not yet open for mainnet mining; do not connect to unpublished ports.**
+Together is being redesigned as a non-custodial BCH community pool using rolling difficulty-weighted PPLNS and direct coinbase outputs, with a 0.5% fee. No miner reward wallet, deposits, or separate withdrawal transactions. Payout snapshots are fixed before jobs are issued; full rules are documented below. Existing SOLO services are unchanged. **The direct-payout release is undergoing isolated validation and is not yet open for mainnet mining; do not connect to unpublished ports.**
 
 [Full Together documentation (EN/DE)](docs/together.md) · [Together project page](https://mininghashpool.com/together/)
 
