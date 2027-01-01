@@ -6,16 +6,19 @@
 
 Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each SOLO port serves **one network**. No account is required. On the existing SOLO ports, the finder receives the block reward directly through the coinbase transaction, less a 0.5% pool fee including transaction fees. Rewards depend on the block remaining on the active chain and the network's maturity rules. Individual shares earn no payout.
 
-## MiningHashPool Together — public BTC and BCH community pools
+## MiningHashPool Together — public BTC, BCH and VMESH community pools
 
-BTC and BCH run independently. Select the corresponding mainnet wallet and ports; never combine payouts across coins.
+BTC, BCH and VMESH run independently. Select the corresponding mainnet wallet and ports; never combine payouts across coins.
 
 | Network | V1 | Encrypted V2 | Dashboard / docs |
 | --- | ---: | ---: | --- |
 | BTC | 4771 | 5771 | [EN](https://mininghashpool.com/together/btc/) · [DE](https://mininghashpool.com/de/together/btc/) · [Bitcoin documentation](docs/together-btc.md) |
 | BCH | 4772 | 5772 | [EN](https://mininghashpool.com/together/) · [DE](https://mininghashpool.com/de/together/) · [BCH documentation](docs/together.md) |
+| VMESH | 4773 | 5773 | [EN](https://mininghashpool.com/together/vmesh/) · [DE](https://mininghashpool.com/de/together/vmesh/) · [VMESH documentation](docs/together-vmesh.md) |
 
 BTC Together V1 and encrypted SV2 standard/extended channel jobs were verified from independent external hosts. Coinbase outputs are native Bitcoin outputs; BTC SegWit handling and direct payouts passed native isolated Core 32.1 Regtest. See the BTC guide for its exact authority key, output rules and test scope.
+
+VMESH Together uses a synthetic SHA-256d parent for native VMESH-only AuxPoW; no BTC/BCH reward or parent submission. External V1 and encrypted SV2 standard/extended channel jobs are verified. The stock native mainnet proposal passed without PoW submission; actual native AuxPoW blocks passed on an isolated exact-source test-only low-PoW build, not a stock mainnet block. See the VMESH guide for precise test limits and payout proof.
 
 ### BCH Together
 
