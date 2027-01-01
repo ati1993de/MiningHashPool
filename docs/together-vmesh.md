@@ -14,7 +14,7 @@ VMESH Together is an independent non-custodial VargaMesh mainnet mining service 
 | Username / Benutzer | Your own VMESH mainnet address, optionally `.workername` |
 | V1 password | `x` |
 
-Require SV2 certificate verification, standard and extended Mining Protocol channels, no Job Declaration. Use a valid VMESH mainnet receiving address and a same-coin fallback. Never enter private keys or seed phrases.
+Require SV2 certificate verification, standard and extended Mining Protocol channels, no Job Declaration. Use a native-validated VMESH mainnet receiving address (P2PKH version 70, P2SH20 version 50, `vm` Bech32 P2WPKH/P2WSH or Bech32m P2TR) and a same-coin fallback. Never enter private keys or seed phrases.
 
 ## Native AuxPoW
 
@@ -26,12 +26,12 @@ VargaMesh Core v0.3.3 uses mandatory AuxPoW from height 1, chain ID 22093, SHA-2
 - The operator receives 0.5%, rounded down in integer VMESH base units, as a separate output even if the same script also mines.
 - At most 1,023 eligible miner outputs, minimum 546 base units per miner output. Select by descending work with deterministic ties; allocate by largest remainder. Excluded work can become eligible while it remains in the window. No accrued wallet balance or forfeiture to the operator.
 - If no recipient qualifies, an authenticated miner receives direct bootstrap-SOLO reward less the fee.
-- Native template transactions, subsidy, fees, witness commitment, weight and sigops are independently checked. The public status distinguishes excluded transaction fees from the distributed block reward, if applicable.
+- Native template transactions, subsidy, fees, witness commitment, weight and sigops are independently checked. The template guard reserves 178,448 weight units and 4,096 sigop cost for full child and synthetic parent; a dependency-closed native ordered prefix is selected and excluded fees/gross/witness commitment recomputed, with an empty template fallback if necessary. The public status distinguishes excluded transaction fees from the distributed block reward.
 - A native block must remain canonical; coinbase outputs mature at 100 confirmations. A candidate is not a guaranteed payment. Best Share percentage is relative to network difficulty, not the probability of a future block.
 
 ## Verification
 
-Stock installed VargaMesh Core v0.3.3 accepted a read-only mainnet proposal of a VMESH child with direct multi-output coinbase and synthetic parent proof; no mainnet block submission. Native consensus-path tests used an isolated exact-source build with test-only low proof-of-work difficulty: actual V1 and encrypted V2 standard/extended channel AuxPoW child blocks, witness transactions, exact payouts, maturity, restart, reorg, and malformed parent/child proof rejection. The low-PoW build is not production software, and this is not evidence that a stock binary has mined an actual mainnet or stock testnet block. Capacity fixture: 256 isolated authenticated V1 sessions, 3,840 synthetic durable ACKs over 30 seconds; exact 256-output snapshot, backup and restore, duplicate rejection. No synthetic shares or test block counts appear on mainnet. Internal tests and review are not an external audit or legal approval. Mining pauses on node or storage uncertainty. No guaranteed block, profitability, uptime or earnings.
+Stock installed VargaMesh Core v0.3.3 accepted a read-only mainnet proposal of a VMESH child with direct multi-output coinbase and synthetic parent proof; no mainnet block submission. Native consensus-path tests used an isolated exact-source build with test-only low proof-of-work difficulty: actual V1 and encrypted V2 standard/extended channel AuxPoW child blocks, witness transactions, exact payouts, maturity, restart, reorg, and malformed parent/child proof rejection. The low-PoW build is not production software, and this is not evidence that a stock binary has mined an actual mainnet or stock testnet block. Capacity fixture: 256 isolated authenticated V1 sessions, 3,840 synthetic durable ACKs over 30 seconds; exact 256-output snapshot, backup and restore, duplicate rejection. Separate external mainnet V1 and encrypted SV2 standard/extended channel jobs are verified; no shares were artificially submitted and no test block counts appear on mainnet. Internal tests and review are not an external audit or legal approval. Mining pauses on node or storage uncertainty. No guaranteed block, profitability, uptime or earnings.
 
 ## Deutsch
 
