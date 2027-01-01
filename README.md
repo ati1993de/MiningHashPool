@@ -4,7 +4,13 @@
 
 [Live dashboard](https://mininghashpool.com/) · [Bitaxe setup (EN)](https://mininghashpool.com/guides/bitaxe/) · [Bitaxe-Anleitung (DE)](https://mininghashpool.com/de/ratgeber/bitaxe/) · [Status JSON](https://mininghashpool.com/status.json) · [Detailed statistics API](https://mininghashpool.com/stats-v2/status.json) · [Report a problem](https://github.com/ati1993de/MiningHashPool/issues/new)
 
-Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each port serves **one network**. No account is required. The finder receives the block reward directly through the coinbase transaction, less a 0.5% pool fee including transaction fees. Rewards depend on the block remaining on the active chain and the network's maturity rules. Individual shares earn no payout.
+Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each SOLO port serves **one network**. No account is required. On the existing SOLO ports, the finder receives the block reward directly through the coinbase transaction, less a 0.5% pool fee including transaction fees. Rewards depend on the block remaining on the active chain and the network's maturity rules. Individual shares earn no payout.
+
+## MiningHashPool Together — BCH community pool (in development)
+
+Together combines miners' work and plans to distribute a verified Bitcoin Cash block reward in proportion to actual difficulty-weighted, accepted round work, including the contributions of miners who disconnect. The existing SOLO services are unchanged. **Together is not yet open for mainnet mining; do not connect to unpublished ports.**
+
+[Full Together documentation (EN/DE)](docs/together.md) · [Together project page](https://mininghashpool.com/together/)
 
 ## Bitaxe and ASIC setup
 
@@ -32,7 +38,7 @@ The existing V1 ports remain fully available. For native SV2 firmware, use the s
 
 [Complete bilingual V1/V2 setup guide](docs/stratum-v2.md) · [Copy V2 URLs and authority keys (EN)](https://mininghashpool.com/connect/#sv2) · [V2-Daten und Authority-Keys (DE)](https://mininghashpool.com/de/verbinden/#sv2) · [Machine-readable endpoints](https://mininghashpool.com/stratum-v2.json)
 
-Supported: Mining Protocol, Standard and Extended Channels, BIP323 version rolling, per-channel VarDiff, 4-byte Extranonce2. Beta capacity: 16 V2 channels per coin alongside 256 V1 connections. No Job Declaration or custom templates. Both channel types were verified live for all three coins; real Bitaxe 203 and Bitaxe 602 devices with AxeOS 2.15.4 submitted accepted BCH and VMESH shares over SV2. BTC V2 live jobs have been verified; the physical BTC hardware-share test remains pending. VMESH work uses an AuxPoW parent; its parent coinbase cannot be used to verify the VMESH payout, which is in the validated child coinbase.
+Supported: Mining Protocol, Standard and Extended Channels, BIP323 version rolling, per-channel VarDiff, 4-byte Extranonce2. Beta capacity: 16 V2 channels per coin alongside 256 V1 connections. No Job Declaration or custom templates. Both channel types were verified live for all three coins; real Bitaxe 203 and Bitaxe 602 devices with AxeOS 2.15.4 submitted accepted BCH and VMESH shares over SV2. BTC V2 live jobs and accepted physical Bitaxe hardware shares have also been verified (1 January 2027). VMESH work uses an AuxPoW parent; its parent coinbase cannot be used to verify the VMESH payout, which is in the validated child coinbase.
 
 **Deutsch:** V2 auswählen, Host `mininghashpool.com`, passenden V2-Port und öffentlichen Authority-Key verwenden, Zertifikatsprüfung aktivieren. V1 bleibt für ältere Firmware und MRR verfügbar. Mehr dazu in der [Bitaxe-V2-Anleitung](https://mininghashpool.com/de/ratgeber/bitaxe/#sv2-setup).
 
