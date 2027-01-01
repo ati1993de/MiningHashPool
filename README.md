@@ -13,6 +13,7 @@ Together is publicly available on BCH mainnet with non-custodial, rolling diffic
 - V1: `stratum+tcp://mininghashpool.com:4772`
 - Encrypted V2: `stratum2+tcp://mininghashpool.com:5772/9amiFipC5s3Ks7SCesj2iGxKsXSmhtzMiPEV43c7oQf7hZhkH6Y`
 - User: your own BCH address (optional `.workername`), password `x` for V1.
+- The live dashboard distinguishes active wallets from worker sessions with daily pseudonymous wallet identifiers. New jobs use the explicit BCH Together coinbase tag `/MiningHashPool.com/BCH/Together/`.
 - [Exact allocation algorithm](docs/DIRECT-ALGORITHM.md) · [Public terms (DE/EN)](docs/DIRECT-PUBLIC-TERMS-DE-EN.txt) · [Test vectors](docs/DIRECT-ALGORITHM-VECTORS.json).
 
 [Full Together documentation (EN/DE)](docs/together.md) · [Together project page](https://mininghashpool.com/together/)
