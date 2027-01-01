@@ -4,6 +4,8 @@
 
 BTC Together is an independent non-custodial Bitcoin mainnet mining service using rolling difficulty-weighted PPLNS with direct coinbase outputs. No deposit, pool wallet, withdrawable balance or separate payout transaction. The BTC SOLO pool is unchanged.
 
+[Public direct mining terms (DE/EN)](DIRECT-BTC-PUBLIC-TERMS-DE-EN.txt)
+
 ## Connection / Verbindung
 
 | Setting / Einstellung | Value / Wert |
