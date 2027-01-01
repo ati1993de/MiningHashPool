@@ -1,0 +1,36 @@
+# BTC Together — Bitcoin community mining / Bitcoin-Gemeinschaftspool
+
+[Dashboard (EN)](https://mininghashpool.com/together/btc/) · [Dashboard (DE)](https://mininghashpool.com/de/together/btc/) · [Existing SOLO pools](https://mininghashpool.com/)
+
+BTC Together is an independent non-custodial Bitcoin mainnet mining service using rolling difficulty-weighted PPLNS with direct coinbase outputs. No deposit, pool wallet, withdrawable balance or separate payout transaction. The BTC SOLO pool is unchanged.
+
+## Connection / Verbindung
+
+| Setting / Einstellung | Value / Wert |
+| --- | --- |
+| Stratum V1 | `stratum+tcp://mininghashpool.com:4771` |
+| Encrypted Stratum V2 | `stratum2+tcp://mininghashpool.com:5771/9bHtJg56ioCNU8yHmTBzxN8NvhfwARqDb429LG8NmsM6pJfv5n6` |
+| SV2 authority key | `9bHtJg56ioCNU8yHmTBzxN8NvhfwARqDb429LG8NmsM6pJfv5n6` |
+| Username / Benutzer | Your own BTC mainnet address, optionally `.workername` |
+| V1 password | `x` |
+
+For V2, require certificate verification; both standard and extended mining channels are supported. No Job Declaration. Use a wallet under your control; P2PKH, P2SH20, P2WPKH, P2WSH and P2TR addresses require native validation. Choose a BTC-only fallback. Never enter private keys or seed phrases.
+
+## Allocation
+
+- Each issued job commits to an immutable valid, unique assigned-work snapshot, refreshed within 15 seconds. The window is at most 72 hours and twice the native network difficulty, with partial oldest work counted exactly. Later shares only affect later jobs. Going offline does not remove retained work.
+- The operator receives 0.5%, rounded down in integer satoshis, as a separate output even if the same script also mines.
+- At most 1,023 eligible miner outputs, minimum 546 sats per miner output. Select by descending work with deterministic ties; allocate by largest remainder. Excluded work can become eligible while it remains in the window. No accrued wallet balance or forfeiture to the operator.
+- If no recipient qualifies, an authenticated miner receives direct bootstrap-SOLO reward less the fee.
+- Native Bitcoin SegWit witness commitment is a distinct zero-value nonpaying output. Template selection retains the native dependency-closed ordered transaction prefix with a 48,000-byte coinbase and 4,096-sigop-cost reserve. Any excluded tail fees are deducted from the exact distributed reward and shown separately.
+- A native block must remain canonical; coinbase outputs mature at 100 confirmations. A candidate is not a guaranteed payment. The Best Share percentage is the share difficulty divided by network difficulty, not the probability of a future block.
+
+## Verification
+
+Native Bitcoin Core 32.1 isolated Regtest: actual V1 and encrypted V2 standard/extended channel blocks accepted by the node, including witness transactions; exact miner and operator outputs, commitment, duplicate rejection, restart/reorg and maturity verified. Separate capacity fixture: 256 simultaneous V1 sessions, 11,520 synthetic durable ACKs over 90 seconds, exact 256-output snapshot, backup/restore and duplicate rejection. The synthetic capacity fixture is not a mainnet share/earnings record. Internal code/config/storage review is not an external audit or legal approval. Mining pauses on node or storage uncertainty. No guaranteed block, profitability, uptime or earnings.
+
+## Deutsch
+
+BTC Together verteilt eine gültige native Bitcoin-Blockbelohnung unmittelbar durch die Coinbase-Transaktion. Die 0,5%-Gebühr ist ein separater Output. Es gibt keine Pool-Wallet, Einzahlungen, Guthaben oder gesonderten Auszahlungstransaktionen. Das PPLNS-Fenster umfasst maximal 72 Stunden und zweimal Netzwerk-Difficulty. Maßgeblich ist gültige gewichtete Arbeit, nicht die Anzahl der Geräte oder Wallets. Maximal 1.023 Miner-Outputs ab 546 Sats, darunter oder außerhalb der Auswahl entsteht kein Guthaben. Ohne qualifizierte Empfänger gilt Bootstrap-SOLO abzüglich Gebühr. Ausgeschlossene Transaktionsgebühren aus der nativen Template-Reserve werden transparent ausgewiesen. Reife: 100 Bestätigungen, Reorganisation möglich. Die Best-Share-Prozentanzeige ist kein Fortschritt und keine Gewinnwahrscheinlichkeit.
+
+Dashboard und öffentliche Blocknachweise zeigen nur belegte Daten; tägliche pseudonyme Wallet-Kennungen. Persönliche Statistiken sind ausschließlich nach eigener freiwilliger Freigabe und separatem Eigentumsnachweis verfügbar, sobald die optionale BTC-Funktion freigeschaltet ist. Keine Übernahme einer BCH-Freigabe. Interne Tests ersetzen kein externes Sicherheitsaudit oder eine Rechtsprüfung. Keine Ertragsgarantie.
