@@ -6,7 +6,18 @@
 
 Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each SOLO port serves **one network**. No account is required. On the existing SOLO ports, the finder receives the block reward directly through the coinbase transaction, less a 0.5% pool fee including transaction fees. Rewards depend on the block remaining on the active chain and the network's maturity rules. Individual shares earn no payout.
 
-## MiningHashPool Together — public BCH community pool
+## MiningHashPool Together — public BTC and BCH community pools
+
+BTC and BCH run independently. Select the corresponding mainnet wallet and ports; never combine payouts across coins.
+
+| Network | V1 | Encrypted V2 | Dashboard / docs |
+| --- | ---: | ---: | --- |
+| BTC | 4771 | 5771 | [EN](https://mininghashpool.com/together/btc/) · [DE](https://mininghashpool.com/de/together/btc/) · [Bitcoin documentation](docs/together-btc.md) |
+| BCH | 4772 | 5772 | [EN](https://mininghashpool.com/together/) · [DE](https://mininghashpool.com/de/together/) · [BCH documentation](docs/together.md) |
+
+BTC Together V1 and encrypted SV2 standard/extended channel jobs were verified from independent external hosts. Coinbase outputs are native Bitcoin outputs; BTC SegWit handling and direct payouts passed native isolated Core 32.1 Regtest. See the BTC guide for its exact authority key, output rules and test scope.
+
+### BCH Together
 
 Together is publicly available on BCH mainnet with non-custodial, rolling difficulty-weighted PPLNS and direct coinbase outputs (0.5% fee). No pooled wallet, deposits or separate withdrawal transactions. Immutable before-job snapshots, 72h / 2× difficulty window, 546-sat minimum output, cap 1,023 miner outputs + fee, direct SOLO bootstrap when no recipient qualifies. No guaranteed earnings. Existing SOLO services are unchanged.
 
