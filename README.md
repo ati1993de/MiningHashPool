@@ -38,6 +38,8 @@ Together is publicly available on BCH mainnet with non-custodial, rolling diffic
 
 ## Bitaxe and ASIC setup
 
+**Braiins OS:** [Independent setup guide / Einrichtungsanleitung (EN/DE)](docs/braiins-os.md), including BTC SOLO over authenticated SV2 and experimental BCH/VMESH notes. Protocol support is not a Braiins hardware certification.
+
 1. In AxeOS, enter `mininghashpool.com` as the Stratum host and choose a port below. Use Stratum V1 over TCP with TLS off. For a miner with a single URL field, copy the full URL.
 2. Replace the placeholder with your own public receiving address on that network. Keep the BCH prefix. Choose a different worker suffix for each device.
 3. Set the password to `x`, save and check for accepted shares. Difficulty adjusts automatically.
