@@ -38,3 +38,6 @@ Der animierte Mining-Cockpit zeigt echte akzeptierte Shares und verifizierte Blo
 - Adressen stehen nicht in URL oder Browserhistorie; es werden keine Roh-Workernamen, IP-Adressen oder Geräteidentitäten ausgegeben. Der getrennte Dienst hat keine Zugriffsmöglichkeit auf Wallet-Schlüssel oder Auszahlungsfunktionen. Veraltete oder nicht belegbare Daten werden nicht als null ausgegeben.
 
 [Gemeinsame Mining-Regeln](together.md) · [Exakte PPLNS-Aufteilung](DIRECT-ALGORITHM.md)
+
+
+> **Prospective / Entwurf – not active / nicht aktiv:** [Proposed Together finder reward / Geplanter Together-Finderbonus](FINDER-REWARD-PROPOSAL.md). Current operating rules remain in effect; no change to existing SOLO or historical blocks.

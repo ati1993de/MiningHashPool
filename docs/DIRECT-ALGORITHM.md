@@ -9,3 +9,6 @@ Snapshot stores precise tip, height, native target/gross, work interval, sequenc
 The public proof list uses current native canonical block membership, coinbase TxID, exact gross/miner/fee/output counts, block time/height and confirmations. Coinbase maturity100 (spend next block when available); reorg/current native mismatch withholds proof. No public raw script mapping or custody fields.
 
 DIRECT-ALGORITHM-VECTORS.json contains actual deterministic synthetic test vectors; scripts are invented fixtures, not real wallets. Additional tests cover max output cap, exact partial weighted window, dust eligibility, restart/reorg and fee-role overlap.
+
+
+> **Prospective / Entwurf – not active / nicht aktiv:** [Proposed Together finder reward / Geplanter Together-Finderbonus](FINDER-REWARD-PROPOSAL.md). Current operating rules remain in effect; no change to existing SOLO or historical blocks.

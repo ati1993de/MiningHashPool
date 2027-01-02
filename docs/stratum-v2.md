@@ -91,3 +91,6 @@ Die vollständigen V2-URLs findest du oben. Wähle im Miner **SV2**, Host `minin
 - [EN: Bitaxe V2 setup](https://mininghashpool.com/guides/bitaxe/#sv2-setup)
 - [Stratum V2 Mining Protocol specification](https://stratumprotocol.org/specification/05-mining-protocol/)
 - [Official AxeOS API docs](https://github.com/bitaxeorg/ESP-Miner/blob/master/readme.md#axeos-api)
+
+
+> **Prospective / Entwurf – not active / nicht aktiv:** [Proposed Together finder reward / Geplanter Together-Finderbonus](FINDER-REWARD-PROPOSAL.md). Current operating rules remain in effect; no change to existing SOLO or historical blocks.

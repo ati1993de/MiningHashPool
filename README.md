@@ -8,6 +8,8 @@ Mine Bitcoin, Bitcoin Cash or VargaMesh with a SHA-256d ASIC. Each SOLO port ser
 
 ## MiningHashPool Together — public BTC, BCH and VMESH community pools
 
+> **Prospective notice / Vorankündigung (not active / nicht aktiv):** [Proposed 16% native-subsidy finder reward and contribution dashboard (DE/EN)](docs/FINDER-REWARD-PROPOSAL.md). Notice verified 2 January 2027, 17:09:25 CET; earliest conditional activation 5 January 2027, 18:00 CET, only after signed verification. Existing rules remain active. / Vorankündigung verifiziert am 02.01.2027, 17:09:25 MEZ; frühestmöglicher bedingter Start 05.01.2027, 18:00 MEZ, erst nach bestätigter signierter Aktivierung. Die bisherige Regel gilt weiter.
+
 BTC, BCH and VMESH run independently. Select the corresponding mainnet wallet and ports; never combine payouts across coins.
 
 | Network | V1 | Encrypted V2 | Dashboard / docs |
