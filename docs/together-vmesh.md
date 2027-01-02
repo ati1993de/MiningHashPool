@@ -1,5 +1,7 @@
 # VMESH Together — VargaMesh community mining / VargaMesh-Gemeinschaftspool
 
+[Normal block-tip standby / Kontrollierte kurze Blockwechsel-Pause (DE/EN)](together-stability.md)
+
 [Dashboard (EN)](https://mininghashpool.com/together/vmesh/) · [Dashboard (DE)](https://mininghashpool.com/de/together/vmesh/) · [VargaMesh explorer](https://mempool.vargamesh.com/)
 
 VMESH Together is an independent non-custodial VargaMesh mainnet mining service using rolling difficulty-weighted PPLNS with direct VMESH child-coinbase outputs. No deposit, pool wallet, withdrawable balance or separate payout transactions. Existing VargaMesh SOLO and merged pools remain unchanged.

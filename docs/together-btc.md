@@ -1,5 +1,7 @@
 # BTC Together — Bitcoin community mining / Bitcoin-Gemeinschaftspool
 
+[Normal block-tip standby / Kontrollierte kurze Blockwechsel-Pause (DE/EN)](together-stability.md)
+
 [Dashboard (EN)](https://mininghashpool.com/together/btc/) · [Dashboard (DE)](https://mininghashpool.com/de/together/btc/) · [Existing SOLO pools](https://mininghashpool.com/)
 
 BTC Together is an independent non-custodial Bitcoin mainnet mining service using rolling difficulty-weighted PPLNS with direct coinbase outputs. No deposit, pool wallet, withdrawable balance or separate payout transaction. The BTC SOLO pool is unchanged.

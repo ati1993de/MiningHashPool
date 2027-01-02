@@ -1,5 +1,7 @@
 # Stratum V1 & V2 – MiningHashPool
 
+[Normal block-tip standby / Kontrollierte kurze Blockwechsel-Pause (DE/EN)](together-stability.md)
+
 [English](#english) · [Deutsch](#deutsch) · [Live connect](https://mininghashpool.com/connect/#sv2) · [Verbindungsdaten](https://mininghashpool.com/de/verbinden/#sv2) · [JSON endpoints](https://mininghashpool.com/stratum-v2.json)
 
 ## English

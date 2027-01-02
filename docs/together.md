@@ -1,5 +1,7 @@
 # MiningHashPool Together — direct BCH community mining
 
+[Normal block-tip standby / Kontrollierte kurze Blockwechsel-Pause (DE/EN)](together-stability.md)
+
 **Public mainnet release — 1 January 2027 / Öffentlicher Mainnet-Release – 1. Januar 2027.**
 
 [Live dashboard (EN)](https://mininghashpool.com/together/) · [Live-Dashboard (DE)](https://mininghashpool.com/de/together/) · [Existing SOLO pools](https://mininghashpool.com/)
