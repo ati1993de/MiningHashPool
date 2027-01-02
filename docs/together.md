@@ -64,3 +64,6 @@ Die Grafik zeigt tatsächlich akzeptierte gewichtete Arbeit je aktuell verbunden
 
 
 > **Prospective / Entwurf – not active / nicht aktiv:** [Proposed Together finder reward / Geplanter Together-Finderbonus](FINDER-REWARD-PROPOSAL.md). Current operating rules remain in effect; no change to existing SOLO or historical blocks.
+
+
+> **Private display preferences / Private Anzeigepräferenzen:** [DE/EN documentation](miner-display-and-recognition.md). All six coin/mode preferences are separately saved in the authenticated private account. This is not consent for public labels or wallet statistics. The optional public signature-free session recognition is live for SOLO only, not Together. The existing per-network Together personal wallet consent remains separately signature-based. / Private Kontoanzeige für alle sechs Kombinationen; öffentliche signaturfreie Sitzungserkennung nur SOLO. Die eigene Together-Wallet-Freigabe bleibt separat und signaturbasiert.
